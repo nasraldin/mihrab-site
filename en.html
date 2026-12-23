@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <title>Mihrab · Prayer times for your city</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'"
+    />
+    <script src="tour.js" defer></script>
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="Mark.svg" />
     <link rel="canonical" href="https://nasraldin.github.io/mihrab-site/en.html" />
@@ -64,7 +69,31 @@
       </div>
       <section class="tour" id="features">
         <h2>Mihrab on your devices</h2>
-        <p>Explore the app on each device. These screenshots show Dubai as an example.</p>
+        <div class="city-line">
+          <label
+            >See prayer times in
+            <span class="city-picker"
+              ><span class="city-name" aria-hidden="true">Dubai</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              <select aria-label="Preview city">
+                <option value="dubai">Dubai</option>
+                <option value="makkah">Makkah</option>
+                <option value="cairo">Cairo</option>
+              </select></span
+            > </label
+          ><button
+            type="button"
+            class="cycle"
+            data-play="Resume city rotation"
+            data-pause="Pause city rotation"
+            aria-label="Pause city rotation"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pause-bars" d="M8 5v14M16 5v14" />
+              <path class="resume" d="M7 5l11 7-11 7z" />
+            </svg>
+          </button>
+        </div>
         <div class="selectors" role="group" aria-label="Mihrab on your devices">
           <label
             ><input type="radio" name="device" value="phone" aria-controls="phone" checked /><span
@@ -81,54 +110,144 @@
           >
         </div>
         <div class="panel" id="phone">
-          <figure class="example">
-            <img src="phone-en.webp" alt="Example Dubai prayer schedule in Mihrab · iPhone" />
+          <figure class="example" data-mode="home">
+            <a
+              class="enlarge"
+              href="phone-en.webp"
+              aria-label="Enlarge preview"
+              title="Enlarge preview"
+            >
+              <img src="phone-en.webp" alt="Check today’s prayer times." />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7" /></svg
+            ></a>
           </figure>
-          <div>
+          <div class="scenes">
             <h3>Plan around prayer</h3>
-            <p>
-              Choose your city on iPhone or iPad and Mihrab suggests a calculation method. Check
-              today’s times and the Hijri calendar, then set reminders for each prayer. On iPad, a
-              sidebar keeps your tools beside the schedule.
-            </p>
             <ul>
-              <li>Find the Qibla and count Tasbeeh with a tap.</li>
-              <li>Save cities for travel and check the local time before switching.</li>
+              <li><a data-scene="home" href="phone-en.webp">Check today’s prayer times.</a></li>
+              <li>
+                <a data-scene="cities" href="phone-cities-en.webp"
+                  >Choose a city for a suggested method and save it for travel.</a
+                >
+              </li>
+              <li>
+                <a data-scene="calendar" href="phone-calendar-en.webp"
+                  >Plan your month with both Hijri and Gregorian dates.</a
+                >
+              </li>
+              <li>
+                <a data-scene="alerts" href="phone-alerts-en.webp"
+                  >Set a reminder for each prayer.</a
+                >
+              </li>
+              <li>
+                <a data-scene="qibla" href="phone-qibla-en.webp"
+                  >Find the Qibla direction from your city.</a
+                >
+              </li>
+              <li>
+                <a data-scene="counter" href="phone-counter-en.webp">Count Tasbeeh with a tap.</a>
+              </li>
+              <li>
+                <a data-scene="ipad" href="phone-ipad-en.webp"
+                  >On iPad, keep your tools beside the schedule.</a
+                >
+              </li>
             </ul>
           </div>
         </div>
         <div class="panel" id="wrist">
-          <figure class="example">
-            <img src="wrist-en.webp" alt="Example Dubai prayer schedule in Mihrab · Apple Watch" />
+          <figure class="example" data-mode="home">
+            <a
+              class="enlarge"
+              href="wrist-en.webp"
+              aria-label="Enlarge preview"
+              title="Enlarge preview"
+            >
+              <img
+                src="wrist-en.webp"
+                alt="Raise your wrist to see your next prayer and its time." />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7" /></svg
+            ></a>
           </figure>
-          <div>
+          <div class="scenes">
             <h3>A glance at your wrist</h3>
-            <p>
-              Raise your wrist to check the next prayer and its time. Add Mihrab to your Apple Watch
-              face and leave your phone in your pocket.
-            </p>
             <ul>
-              <li>Choose a city directly on your watch.</li>
-              <li>Count Tasbeeh and check the Qibla.</li>
+              <li>
+                <a data-scene="home" href="wrist-en.webp"
+                  >Raise your wrist to see your next prayer and its time.</a
+                >
+              </li>
+              <li>
+                <a data-scene="cities" href="wrist-cities-en.webp"
+                  >Choose a city directly on your watch.</a
+                >
+              </li>
+              <li>
+                <a data-scene="counter" href="wrist-counter-en.webp"
+                  >Keep count with Tasbeeh on your wrist.</a
+                >
+              </li>
+              <li>
+                <a data-scene="qibla" href="wrist-qibla-en.webp"
+                  >Check the Qibla direction on your watch.</a
+                >
+              </li>
+              <li>
+                <a data-scene="complication" href="wrist-complication-en.webp"
+                  >Preview the prayer complication for your watch face.</a
+                >
+              </li>
             </ul>
           </div>
         </div>
         <div class="panel" id="mac">
-          <figure class="example">
-            <img src="mac-en.webp" alt="Example Dubai prayer schedule in Mihrab · Mac" />
+          <figure class="example" data-mode="home">
+            <a
+              class="enlarge"
+              href="mac-en.webp"
+              aria-label="Enlarge preview"
+              title="Enlarge preview"
+            >
+              <img src="mac-en.webp" alt="Open the dashboard for today’s prayer times." />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7" /></svg
+            ></a>
           </figure>
-          <div>
+          <div class="scenes">
             <h3>Prayer times while you work</h3>
-            <p>
-              See the countdown in your Mac menu bar. Open the dashboard for today’s prayer times or
-              plan ahead with the calendar.
-            </p>
             <ul>
-              <li>Add a prayer widget to your desktop.</li>
-              <li>Review your prayer log on your Mac.</li>
+              <li>
+                <a data-scene="home" href="mac-en.webp"
+                  >Open the dashboard for today’s prayer times.</a
+                >
+              </li>
+              <li>
+                <a data-scene="status" href="mac-status-en.webp"
+                  >See the countdown in your Mac menu bar.</a
+                >
+              </li>
+              <li>
+                <a data-scene="calendar" href="mac-calendar-en.webp"
+                  >Plan the days ahead with the calendar.</a
+                >
+              </li>
+              <li>
+                <a data-scene="widget" href="mac-widget-en.webp"
+                  >Add a prayer widget to your desktop.</a
+                >
+              </li>
+              <li>
+                <a data-scene="tracker" href="mac-tracker-en.webp"
+                  >Review your prayer log on your Mac.</a
+                >
+              </li>
             </ul>
           </div>
         </div>
+        <p class="demo-note">Screenshots from the app. Check your device for today’s times.</p>
       </section>
       <section class="private">
         <div>
@@ -255,8 +374,9 @@
             </p>
             <h3>Website and email</h3>
             <p>
-              This site uses no scripts, analytics or cookies of its own. If you email support, the
-              operator receives your address and message to answer your request.
+              Previews switch on your device. The site uses no tracking, analytics or cookies of its
+              own. If you email support, the operator receives your address and message to answer
+              your request.
             </p>
             <p>
               <a
@@ -324,6 +444,11 @@
         </article>
       </div>
     </main>
+    <dialog aria-label="Screen preview">
+      <button type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" /></svg></button
+      ><img src="phone-en.webp" alt="" />
+    </dialog>
     <footer>
       <div class="brand"><img src="Mark.svg" alt="" width="40" height="43" />Mihrab</div>
       <a href="#top">Back to top</a>

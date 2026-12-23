@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <title>مِحراب · مواقيت الصلاة في مدينتك</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'"
+    />
+    <script src="tour.js" defer></script>
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="Mark.svg" />
     <link rel="canonical" href="https://nasraldin.github.io/mihrab-site/" />
@@ -64,7 +69,31 @@
       </div>
       <section class="tour" id="features">
         <h2>مِحراب على أجهزتك</h2>
-        <p>شاهد مواقيت دبي في لقطات من التطبيق. اختر جهازًا لاستكشاف ما يمكنك فعله به.</p>
+        <div class="city-line">
+          <label
+            >شاهد مواقيت
+            <span class="city-picker"
+              ><span class="city-name" aria-hidden="true">دبي</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              <select aria-label="مدينة المعاينة">
+                <option value="dubai">دبي</option>
+                <option value="makkah">مكة</option>
+                <option value="cairo">القاهرة</option>
+              </select></span
+            > </label
+          ><button
+            type="button"
+            class="cycle"
+            data-play="استأنف تبديل المدن"
+            data-pause="أوقف تبديل المدن"
+            aria-label="أوقف تبديل المدن"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pause-bars" d="M8 5v14M16 5v14" />
+              <path class="resume" d="M7 5l11 7-11 7z" />
+            </svg>
+          </button>
+        </div>
         <div class="selectors" role="group" aria-label="مِحراب على أجهزتك">
           <label
             ><input type="radio" name="device" value="phone" aria-controls="phone" checked /><span
@@ -81,53 +110,111 @@
           >
         </div>
         <div class="panel" id="phone">
-          <figure class="example">
-            <img src="phone-ar.webp" alt="مثال لجدول دبي في تطبيق مِحراب · على الهاتف" />
+          <figure class="example" data-mode="home">
+            <a class="enlarge" href="phone-ar.webp" aria-label="كبّر المعاينة" title="كبّر المعاينة">
+              <img src="phone-ar.webp" alt="راجع مواقيت اليوم على هاتفك." />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7" /></svg
+            ></a>
           </figure>
-          <div>
+          <div class="scenes">
             <h3>رتّب يومك حول الصلاة</h3>
-            <p>
-              اختر مدينتك على iPhone أو iPad ليقترح مِحراب طريقة الحساب. راجع مواعيد اليوم والتقويم
-              الهجري، واضبط تنبيهًا لكل صلاة. وعلى iPad، يعرض الشريط الجانبي أدواتك بجوار الجدول.
-            </p>
             <ul>
-              <li>اعرف اتجاه القبلة وسبّح بضغطة.</li>
-              <li>احفظ مدن السفر وراجع التوقيت المحلي قبل تغيير المدينة.</li>
+              <li><a data-scene="home" href="phone-ar.webp">راجع مواقيت اليوم على هاتفك.</a></li>
+              <li>
+                <a data-scene="cities" href="phone-cities-ar.webp"
+                  >اختر مدينتك لطريقة حساب مقترحة واحفظها للسفر.</a
+                >
+              </li>
+              <li>
+                <a data-scene="calendar" href="phone-calendar-ar.webp"
+                  >خطّط للشهر من التقويم الهجري والميلادي.</a
+                >
+              </li>
+              <li><a data-scene="alerts" href="phone-alerts-ar.webp">اضبط تنبيهًا لكل صلاة.</a></li>
+              <li>
+                <a data-scene="qibla" href="phone-qibla-ar.webp">اعرف اتجاه القبلة من مدينتك.</a>
+              </li>
+              <li>
+                <a data-scene="counter" href="phone-counter-ar.webp">تابع عدد التسبيحات بلمسة.</a>
+              </li>
+              <li>
+                <a data-scene="ipad" href="phone-ipad-ar.webp"
+                  >على iPad، افتح أدواتك بجوار جدول الصلاة.</a
+                >
+              </li>
             </ul>
           </div>
         </div>
         <div class="panel" id="wrist">
-          <figure class="example">
-            <img src="wrist-ar.webp" alt="مثال لجدول دبي في تطبيق مِحراب · على الساعة" />
+          <figure class="example" data-mode="home">
+            <a class="enlarge" href="wrist-ar.webp" aria-label="كبّر المعاينة" title="كبّر المعاينة">
+              <img src="wrist-ar.webp" alt="ارفع معصمك لمعرفة الصلاة القادمة وموعدها." />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7" /></svg
+            ></a>
           </figure>
-          <div>
+          <div class="scenes">
             <h3>نظرة سريعة على معصمك</h3>
-            <p>
-              ارفع معصمك لتعرف الصلاة القادمة وموعدها. أضف مِحراب إلى واجهة Apple Watch واترك هاتفك
-              في جيبك.
-            </p>
             <ul>
-              <li>اختر مدينتك مباشرة من الساعة.</li>
-              <li>استخدم السبحة وتحقّق من اتجاه القبلة.</li>
+              <li>
+                <a data-scene="home" href="wrist-ar.webp"
+                  >ارفع معصمك لمعرفة الصلاة القادمة وموعدها.</a
+                >
+              </li>
+              <li>
+                <a data-scene="cities" href="wrist-cities-ar.webp">اختر مدينتك مباشرةً من الساعة.</a>
+              </li>
+              <li>
+                <a data-scene="counter" href="wrist-counter-ar.webp">عدّ التسبيحات من معصمك.</a>
+              </li>
+              <li>
+                <a data-scene="qibla" href="wrist-qibla-ar.webp"
+                  >تحقّق من اتجاه القبلة على الساعة.</a
+                >
+              </li>
+              <li>
+                <a data-scene="complication" href="wrist-complication-ar.webp"
+                  >عاين موعد الصلاة كما يظهر على واجهة الساعة.</a
+                >
+              </li>
             </ul>
           </div>
         </div>
         <div class="panel" id="mac">
-          <figure class="example">
-            <img src="mac-ar.webp" alt="مثال لجدول دبي في تطبيق مِحراب · على Mac" />
+          <figure class="example" data-mode="home">
+            <a class="enlarge" href="mac-ar.webp" aria-label="كبّر المعاينة" title="كبّر المعاينة">
+              <img src="mac-ar.webp" alt="افتح لوحة اليوم لمراجعة المواقيت." />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7" /></svg
+            ></a>
           </figure>
-          <div>
+          <div class="scenes">
             <h3>وقت الصلاة أمامك أثناء العمل</h3>
-            <p>
-              اعرف الوقت المتبقي من شريط القوائم على Mac. افتح لوحة اليوم لمراجعة المواقيت، أو خطّط
-              للأيام القادمة من التقويم.
-            </p>
             <ul>
-              <li>أضف ويدجت الصلاة إلى سطح المكتب.</li>
-              <li>راجع سجلّ صلاتك على جهازك.</li>
+              <li><a data-scene="home" href="mac-ar.webp">افتح لوحة اليوم لمراجعة المواقيت.</a></li>
+              <li>
+                <a data-scene="status" href="mac-status-ar.webp"
+                  >اعرف الوقت المتبقي من شريط القوائم على Mac.</a
+                >
+              </li>
+              <li>
+                <a data-scene="calendar" href="mac-calendar-ar.webp"
+                  >خطّط للأيام القادمة من التقويم.</a
+                >
+              </li>
+              <li>
+                <a data-scene="widget" href="mac-widget-ar.webp"
+                  >أضف ويدجت الصلاة إلى سطح المكتب.</a
+                >
+              </li>
+              <li>
+                <a data-scene="tracker" href="mac-tracker-ar.webp">راجع سجلّ صلاتك على جهازك.</a>
+              </li>
             </ul>
           </div>
         </div>
+        <p class="demo-note">لقطات توضيحية من التطبيق. راجع مواقيت اليوم على جهازك.</p>
       </section>
       <section class="private">
         <div>
@@ -249,8 +336,8 @@
             </p>
             <h3>الموقع والبريد الإلكتروني</h3>
             <p>
-              لا يضيف هذا الموقع برمجيات نصية أو أدوات تحليل أو ملفات تعريف ارتباط. عند مراسلة
-              الدعم، تتلقى الجهة المشغّلة عنوان بريدك ورسالتك للرد على طلبك.
+              يبدّل الموقع صور المعاينة على جهازك دون تتبّع أو أدوات تحليل أو ملفات تعريف ارتباط. عند
+              مراسلة الدعم، تتلقى الجهة المشغّلة عنوان بريدك ورسالتك للرد على طلبك.
             </p>
             <p>
               تستضيف خدمة
@@ -316,6 +403,11 @@
         </article>
       </div>
     </main>
+    <dialog aria-label="معاينة الشاشة">
+      <button type="button" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" /></svg></button
+      ><img src="phone-ar.webp" alt="" />
+    </dialog>
     <footer>
       <div class="brand"><img src="Mark.svg" alt="" width="40" height="43" />مِحراب</div>
       <a href="#top">العودة إلى الأعلى</a>

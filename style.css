@@ -503,46 +503,239 @@ h3 {
 .tour:has([value="mac"]:checked) #mac {
   display: grid;
 }
-.example {
-  background: #dfefec;
+.city-line {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.75rem auto 1.4rem;
+}
+.interactive .city-line {
+  display: flex;
+}
+.city-line label,
+.city-picker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+}
+.city-line label {
+  flex-wrap: wrap;
+}
+.city-picker {
+  position: relative;
+  color: var(--green);
+  font-weight: 700;
+  border-bottom: 1px dashed currentColor;
+  min-width: 4.75em;
+}
+.city-picker svg {
+  width: 0.9em;
+}
+.city-picker:focus-within {
+  outline: 3px solid #0057a3;
+  outline-offset: 4px;
+}
+.city-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.cycle,
+dialog button {
+  cursor: pointer;
   display: grid;
   place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--green);
+  font: inherit;
+}
+.cycle:hover {
+  background: #e6eee6;
+}
+.cycle svg {
+  width: 1rem;
+  stroke-width: 2.5;
+}
+.cycle[data-active="true"] .resume,
+.cycle[data-active="false"] .pause-bars {
+  display: none;
+}
+.example {
+  background: radial-gradient(ellipse at 50% 18%, #f1f6e4, transparent 76%), #d7ede7;
+  display: grid;
   position: relative;
-  overflow: hidden;
-  height: clamp(21rem, 32vw, 28rem);
-  border-radius: 0.85rem;
+  height: clamp(26rem, 37vw, 32rem);
+  border-radius: 1.3rem;
+}
+.enlarge {
+  cursor: zoom-in;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.enlarge svg {
+  position: absolute;
+  inset-inline-end: 0.8rem;
+  bottom: 0.8rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0.55rem;
+  color: var(--ink);
+  background: #fffdf5e6;
+  border-radius: 50%;
 }
 .example img {
-  width: 90%;
+  width: auto;
+  height: auto;
+  max-width: 93%;
+  max-height: 91%;
   display: block;
-  border: 6px solid #1b2325;
-  box-shadow: 0 1.6rem 2.6rem -1rem #00251e69;
-  border-radius: 4%;
-  animation: arrive 0.6s var(--ease);
+  box-shadow: 0 1.4rem 2.5rem -0.86rem #00251e55;
+  border: 5px solid #182220;
+  border-radius: 3%/4.5%;
 }
 #phone img {
-  width: min(69%, 16rem);
-  position: absolute;
-  top: 10%;
-  border-radius: 16%/7.5%;
+  height: 91%;
+  border-radius: 15%/7.2%;
 }
 #wrist img {
-  width: min(55%, 12rem);
+  width: min(56%, 12.5rem);
   border-radius: 25%/21%;
   border: 10px solid #171817;
   outline: 3px solid #546560;
 }
-.panel p,
-.private p {
-  margin-block: 1.12rem;
+#mac [data-mode="status"] img,
+#mac [data-mode="widget"] img,
+#wrist [data-mode="complication"] img {
+  border: 0;
+  border-radius: 0.9rem;
+  max-width: 83%;
+  max-height: 85%;
+  outline: 0;
 }
-.panel ul {
+#mac [data-mode="widget"] img {
+  border-radius: 7%/15%;
+}
+#mac [data-mode="status"] img {
+  height: 85%;
+}
+.scenes h3 {
+  margin-block-end: 1rem;
+}
+.scenes ul {
   padding: 0;
   list-style: none;
 }
-.panel li {
+.scenes li {
   border-top: 1px solid var(--rule);
-  padding: 0.85em 0;
+}
+.scenes [data-scene] {
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+  text-align: start;
+  color: inherit;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.86rem 0;
+  border: none;
+  background: transparent;
+  line-height: 1.45;
+  transition: color 0.2s;
+  touch-action: manipulation;
+}
+.scenes [data-scene]::before {
+  content: "";
+  flex: 0 0 0.65rem;
+  height: 0.65rem;
+  border-radius: 100%;
+  border: 1.5px solid #61817b;
+  transition:
+    box-shadow 0.22s,
+    background 0.22s;
+}
+.scenes [aria-pressed="true"] {
+  color: #00634f;
+}
+.scenes [aria-pressed="true"]::before {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 0 5px #dcefe6;
+}
+.scenes [aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--green);
+  transform-origin: left;
+  animation: underline 0.32s var(--ease);
+}
+[dir="rtl"] .scenes [aria-pressed="true"]::after {
+  transform-origin: right;
+}
+@keyframes underline {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.private p {
+  margin-block: 1.12rem;
+}
+dialog {
+  border: none;
+  background: transparent;
+  padding: 0;
+  max-width: 94vw;
+  max-height: 94dvh;
+  overflow: visible;
+  margin: auto;
+}
+dialog::backdrop {
+  background: #081e1de6;
+  backdrop-filter: blur(14px);
+}
+dialog img {
+  display: block;
+  max-width: 92vw;
+  max-height: 86dvh;
+  width: auto;
+  object-fit: contain;
+  border-radius: 1.15rem;
+}
+dialog button {
+  position: fixed;
+  top: 1rem;
+  inset-inline-end: 1rem;
+  background: white;
+  width: 2.85rem;
+  height: 2.85rem;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
 }
 .private {
   text-align: center;
@@ -774,7 +967,29 @@ footer {
     max-width: 32rem;
   }
   .example {
-    height: 20rem;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: clamp(14rem, 39svh, 22rem);
+    box-shadow:
+      0 -1rem 0 0 var(--bg),
+      0 0.45rem 0 0 var(--bg);
+  }
+  .scenes [data-scene] {
+    padding-block: 0.72rem;
+    font-size: 1rem;
+    scroll-margin-top: calc(39svh + 1.2rem);
+  }
+  .scenes h3 {
+    font-size: 1.45rem;
+  }
+  .city-line {
+    font-size: 1rem;
+    margin-block: 0.5rem 1.04rem;
+  }
+  .panel {
+    margin-top: 1.3rem;
+    gap: 1.25rem;
   }
   .guide {
     display: block;
@@ -878,5 +1093,27 @@ footer {
     width: auto;
     height: auto;
     clip-path: none;
+  }
+}
+
+@media (max-height: 500px) {
+  .example {
+    position: relative;
+  }
+}
+#phone [data-mode="ipad"] img {
+  height: auto;
+  max-height: 90%;
+  max-width: 91%;
+  border-radius: 4.5%;
+}
+.tour .demo-note {
+  font-size: 0.91rem;
+  margin: 1.45rem auto 0;
+  color: #365951;
+}
+@media (forced-colors: active) {
+  .scenes [aria-pressed="true"] {
+    text-decoration: underline;
   }
 }

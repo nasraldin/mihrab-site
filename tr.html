@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <title>Mihrab · Şehriniz için namaz vakitleri</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'"
+    />
+    <script src="tour.js" defer></script>
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" href="Mark.svg" />
     <link rel="canonical" href="https://nasraldin.github.io/mihrab-site/tr.html" />
@@ -64,7 +69,31 @@
       </div>
       <section class="tour" id="features">
         <h2>Cihazlarınızda Mihrab</h2>
-        <p>Uygulamayı keşfetmek için cihaz seçin. Örnek ekranlarda Dubai vakitleri gösteriliyor.</p>
+        <div class="city-line">
+          <label
+            >Namaz vakitleri
+            <span class="city-picker"
+              ><span class="city-name" aria-hidden="true">Dubai</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              <select aria-label="Önizleme şehri">
+                <option value="dubai">Dubai</option>
+                <option value="makkah">Mekke</option>
+                <option value="cairo">Kahire</option>
+              </select></span
+            > </label
+          ><button
+            type="button"
+            class="cycle"
+            data-play="Şehir geçişini sürdür"
+            data-pause="Şehir geçişini durdur"
+            aria-label="Şehir geçişini durdur"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pause-bars" d="M8 5v14M16 5v14" />
+              <path class="resume" d="M7 5l11 7-11 7z" />
+            </svg>
+          </button>
+        </div>
         <div class="selectors" role="group" aria-label="Cihazlarınızda Mihrab">
           <label
             ><input type="radio" name="device" value="phone" aria-controls="phone" checked /><span
@@ -81,56 +110,140 @@
           >
         </div>
         <div class="panel" id="phone">
-          <figure class="example">
-            <img src="phone-tr.webp" alt="Mihrab’da örnek Dubai namaz vakitleri · iPhone" />
+          <figure class="example" data-mode="home">
+            <a
+              class="enlarge"
+              href="phone-tr.webp"
+              aria-label="Önizlemeyi büyüt"
+              title="Önizlemeyi büyüt"
+            >
+              <img src="phone-tr.webp" alt="Bugünün namaz vakitlerini görün." />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7" /></svg
+            ></a>
           </figure>
-          <div>
+          <div class="scenes">
             <h3>Gününüzü namaza göre planlayın</h3>
-            <p>
-              iPhone veya iPad’de şehrinizi seçin. Mihrab bir hesaplama yöntemi önerir. Günün
-              vakitlerini ve hicri takvimi kontrol edin, her namaz için hatırlatıcı ayarlayın.
-              iPad’de araçlarınız kenar çubuğunda yer alır.
-            </p>
             <ul>
-              <li>Kıbleyi bulun ve dokunarak tesbih çekin.</li>
               <li>
-                Seyahat için şehirleri kaydedin ve geçiş yapmadan önce yerel saati kontrol edin.
+                <a data-scene="home" href="phone-tr.webp">Bugünün namaz vakitlerini görün.</a>
+              </li>
+              <li>
+                <a data-scene="cities" href="phone-cities-tr.webp"
+                  >Önerilen yöntemi görün ve şehrinizi seyahat için kaydedin.</a
+                >
+              </li>
+              <li>
+                <a data-scene="calendar" href="phone-calendar-tr.webp"
+                  >Hicri ve miladi takvimle ayınızı planlayın.</a
+                >
+              </li>
+              <li>
+                <a data-scene="alerts" href="phone-alerts-tr.webp"
+                  >Her namaz için hatırlatıcı ayarlayın.</a
+                >
+              </li>
+              <li>
+                <a data-scene="qibla" href="phone-qibla-tr.webp">Şehrinizden kıble yönünü bulun.</a>
+              </li>
+              <li>
+                <a data-scene="counter" href="phone-counter-tr.webp">Bir dokunuşla tesbih çekin.</a>
+              </li>
+              <li>
+                <a data-scene="ipad" href="phone-ipad-tr.webp"
+                  >iPad’de araçlarınıza vakitlerin yanından erişin.</a
+                >
               </li>
             </ul>
           </div>
         </div>
         <div class="panel" id="wrist">
-          <figure class="example">
-            <img src="wrist-tr.webp" alt="Mihrab’da örnek Dubai namaz vakitleri · Apple Watch" />
+          <figure class="example" data-mode="home">
+            <a
+              class="enlarge"
+              href="wrist-tr.webp"
+              aria-label="Önizlemeyi büyüt"
+              title="Önizlemeyi büyüt"
+            >
+              <img src="wrist-tr.webp" alt="Sıradaki namaz vaktini bileğinizde görün." />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7" /></svg
+            ></a>
           </figure>
-          <div>
+          <div class="scenes">
             <h3>Bileğinize bir bakış</h3>
-            <p>
-              Sıradaki namazı ve vaktini görmek için bileğinizi kaldırın. Mihrab’ı Apple Watch
-              kadranına ekleyin, telefonunuz cebinizde kalsın.
-            </p>
             <ul>
-              <li>Şehrinizi doğrudan saatinizden seçin.</li>
-              <li>Tesbih çekin ve kıble yönünü kontrol edin.</li>
+              <li>
+                <a data-scene="home" href="wrist-tr.webp"
+                  >Sıradaki namaz vaktini bileğinizde görün.</a
+                >
+              </li>
+              <li>
+                <a data-scene="cities" href="wrist-cities-tr.webp"
+                  >Şehrinizi doğrudan saatinizden seçin.</a
+                >
+              </li>
+              <li>
+                <a data-scene="counter" href="wrist-counter-tr.webp">Bileğinizden tesbih çekin.</a>
+              </li>
+              <li>
+                <a data-scene="qibla" href="wrist-qibla-tr.webp"
+                  >Saatinizden kıble yönünü kontrol edin.</a
+                >
+              </li>
+              <li>
+                <a data-scene="complication" href="wrist-complication-tr.webp"
+                  >Saat kadranı için namaz vakti komplikasyonunu önizleyin.</a
+                >
+              </li>
             </ul>
           </div>
         </div>
         <div class="panel" id="mac">
-          <figure class="example">
-            <img src="mac-tr.webp" alt="Mihrab’da örnek Dubai namaz vakitleri · Mac" />
+          <figure class="example" data-mode="home">
+            <a
+              class="enlarge"
+              href="mac-tr.webp"
+              aria-label="Önizlemeyi büyüt"
+              title="Önizlemeyi büyüt"
+            >
+              <img src="mac-tr.webp" alt="Bugünün vakitleri için ana ekranı açın." />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7" /></svg
+            ></a>
           </figure>
-          <div>
+          <div class="scenes">
             <h3>Çalışırken vakitleri takip edin</h3>
-            <p>
-              Mac’inizin menü çubuğunda kalan süreyi görün. Günün vakitleri için ana ekranı açın
-              veya takvimle ileriki günleri planlayın.
-            </p>
             <ul>
-              <li>Masaüstüne namaz vakitleri araç takımı ekleyin.</li>
-              <li>Namaz kayıtlarınızı Mac’inizde inceleyin.</li>
+              <li>
+                <a data-scene="home" href="mac-tr.webp">Bugünün vakitleri için ana ekranı açın.</a>
+              </li>
+              <li>
+                <a data-scene="status" href="mac-status-tr.webp"
+                  >Mac menü çubuğunda kalan süreyi görün.</a
+                >
+              </li>
+              <li>
+                <a data-scene="calendar" href="mac-calendar-tr.webp"
+                  >Takvimle gelecek günleri planlayın.</a
+                >
+              </li>
+              <li>
+                <a data-scene="widget" href="mac-widget-tr.webp"
+                  >Masaüstünüze namaz vakitleri araç takımını ekleyin.</a
+                >
+              </li>
+              <li>
+                <a data-scene="tracker" href="mac-tracker-tr.webp"
+                  >Mac’inizde namaz kaydınızı inceleyin.</a
+                >
+              </li>
             </ul>
           </div>
         </div>
+        <p class="demo-note">
+          Bunlar uygulamadan örnek görüntülerdir. Güncel vakitler için cihazınıza bakın.
+        </p>
       </section>
       <section class="private">
         <div>
@@ -259,9 +372,9 @@
             </p>
             <h3>Web sitesi ve e-posta</h3>
             <p>
-              Bu site kendi betiklerini, analiz araçlarını veya çerezlerini kullanmaz. Destek
-              ekibine yazdığınızda işletmeci isteğinizi yanıtlamak için e-posta adresinizi ve
-              mesajınızı alır.
+              Önizlemeler cihazınızda değişir. Bu sitede izleme, analiz araçları veya çerez
+              kullanılmaz. Destek ekibine yazdığınızda işletmeci isteğinizi yanıtlamak için e-posta
+              adresinizi ve mesajınızı alır.
             </p>
             <p>
               Bu site
@@ -330,6 +443,11 @@
         </article>
       </div>
     </main>
+    <dialog aria-label="Ekran önizlemesi">
+      <button type="button" aria-label="Kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" /></svg></button
+      ><img src="phone-tr.webp" alt="" />
+    </dialog>
     <footer>
       <div class="brand"><img src="Mark.svg" alt="" width="40" height="43" />Mihrab</div>
       <a href="#top">Başa dön</a>
