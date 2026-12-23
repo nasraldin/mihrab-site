@@ -1117,3 +1117,42 @@ footer {
     text-decoration: underline;
   }
 }
+
+.links {
+  flex-wrap: wrap;
+  gap: 0 clamp(0.95rem, 2.4vw, 2rem);
+}
+.links [aria-current] {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.45em;
+}
+.explore-plan {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--display);
+  font-weight: 650;
+  margin-top: 1rem;
+}
+.explore-plan svg {
+  flex: none;
+}
+[dir="rtl"] .explore-plan svg {
+  transform: scaleX(-1);
+}
+@media (max-width: 970px) {
+  .links {
+    gap: 0 0.85rem;
+    font-size: 0.88rem;
+  }
+}
+@media (max-width: 790px) {
+  .links {
+    gap: 0 clamp(0.55rem, 3vw, 1.55rem);
+    font-size: clamp(0.79rem, 3.95vw, 0.96rem);
+  }
+  .links a {
+    padding-block: 0.8rem;
+  }
+}
