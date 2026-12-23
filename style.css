@@ -11,7 +11,15 @@
   font-weight: 600 900;
 }
 :root {
+  color-scheme: light dark;
   --ink: #0c302e;
+  --muted: #365951;
+  --focus: #0057a3;
+  --surface: #fff;
+  --subtle: #e6eee6;
+  --hover: #cedfd5;
+  --edge: #61817b;
+  --on-green: white;
   --green: #006450;
   --accent: #ffb42b;
   --bg: #fffcf5;
@@ -28,6 +36,22 @@
   scroll-padding-top: 1.8rem;
   accent-color: var(--green);
   scrollbar-color: #337667 #f7f6ed;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b171a;
+    --ink: #fff7e9;
+    --muted: #bad4cd;
+    --green: #52e4be;
+    --on-green: #062821;
+    --surface: #13292b;
+    --subtle: #1d3837;
+    --hover: #25514b;
+    --edge: #7da69d;
+    --focus: #ffd28a;
+    --rule: #365350;
+    scrollbar-color: #729d93 var(--bg);
+  }
 }
 :root[lang="ar"] {
   font-family: Tajawal, system-ui, sans-serif;
@@ -61,7 +85,7 @@ label {
 }
 :focus-visible,
 label:has(input:focus-visible) {
-  outline: 3px solid #0057a3;
+  outline: 3px solid var(--focus);
   outline-offset: 5px;
 }
 ::selection {
@@ -72,7 +96,7 @@ label:has(input:focus-visible) {
   position: absolute;
   z-index: 10;
   padding: 0.6rem;
-  background: white;
+  background: var(--surface);
 }
 .skip:not(:focus),
 label input {
@@ -165,6 +189,9 @@ header a,
   color: inherit;
 }
 header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding-block: 0.55rem;
 }
 header a:hover {
@@ -252,8 +279,14 @@ html[dir="ltr"] .sky {
 }
 .motion span {
   gap: 0.35rem;
+  min-height: 44px;
   padding: 0.5rem 0.8rem;
   background: #092e2ce6;
+  border-radius: 2rem;
+}
+.motion:has(input:focus-visible) {
+  outline: 3px solid white;
+  outline-offset: -5px;
   border-radius: 2rem;
 }
 .motion .play,
@@ -305,7 +338,7 @@ em {
   width: fit-content;
   gap: 1rem;
   background: var(--green);
-  color: #fff;
+  color: var(--on-green);
   border-radius: 2em;
   padding: 0.98rem 1.4rem;
   letter-spacing: normal;
@@ -466,7 +499,7 @@ h3 {
   padding: 0.28rem;
   gap: 0.15rem;
   border-radius: 2rem;
-  background: #e6eee6;
+  background: var(--subtle);
   margin: auto;
   letter-spacing: normal;
 }
@@ -476,7 +509,9 @@ h3 {
   position: relative;
 }
 .selectors span {
-  display: block;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
   padding: 0.74rem 1.28rem;
   border-radius: inherit;
   font-size: 0.95rem;
@@ -484,10 +519,10 @@ h3 {
 }
 .selectors :checked + span {
   background: var(--green);
-  color: white;
+  color: var(--on-green);
 }
 .selectors label:hover :not(:checked) + span {
-  background: #cedfd5;
+  background: var(--hover);
 }
 .panel {
   display: none;
@@ -530,12 +565,13 @@ h3 {
   font-weight: 700;
   border-bottom: 1px dashed currentColor;
   min-width: 4.75em;
+  min-height: 44px;
 }
 .city-picker svg {
   width: 0.9em;
 }
 .city-picker:focus-within {
-  outline: 3px solid #0057a3;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 .city-picker select {
@@ -552,17 +588,17 @@ dialog button {
   cursor: pointer;
   display: grid;
   place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
+  width: max(44px, 2.4rem);
+  height: max(44px, 2.4rem);
   padding: 0;
   border-radius: 50%;
   background: transparent;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--edge);
   color: var(--green);
   font: inherit;
 }
 .cycle:hover {
-  background: #e6eee6;
+  background: var(--subtle);
 }
 .cycle svg {
   width: 1rem;
@@ -596,7 +632,7 @@ dialog button {
   height: 2.4rem;
   padding: 0.55rem;
   color: var(--ink);
-  background: #fffdf5e6;
+  background: var(--bg);
   border-radius: 50%;
 }
 .example img {
@@ -667,18 +703,18 @@ dialog button {
   flex: 0 0 0.65rem;
   height: 0.65rem;
   border-radius: 100%;
-  border: 1.5px solid #61817b;
+  border: 1.5px solid var(--edge);
   transition:
     box-shadow 0.22s,
     background 0.22s;
 }
 .scenes [aria-pressed="true"] {
-  color: #00634f;
+  color: var(--green);
 }
 .scenes [aria-pressed="true"]::before {
   background: var(--green);
   border-color: var(--green);
-  box-shadow: 0 0 0 5px #dcefe6;
+  box-shadow: 0 0 0 5px var(--subtle);
 }
 .scenes [aria-pressed="true"]::after {
   content: "";
@@ -730,7 +766,7 @@ dialog button {
   position: fixed;
   top: 1rem;
   inset-inline-end: 1rem;
-  background: white;
+  background: var(--surface);
   width: 2.85rem;
   height: 2.85rem;
 }
@@ -748,6 +784,7 @@ body:has(dialog[open]) {
   margin: auto;
 }
 .private a {
+  --focus: #fff;
   color: #a1f4d6;
   font-weight: 650;
 }
@@ -1038,6 +1075,9 @@ footer {
   .motion {
     display: none;
   }
+  .start:hover svg {
+    transform: none;
+  }
 }
 
 @supports not selector(:has(*)) {
@@ -1110,7 +1150,7 @@ footer {
 .tour .demo-note {
   font-size: 0.91rem;
   margin: 1.45rem auto 0;
-  color: #365951;
+  color: var(--muted);
 }
 @media (forced-colors: active) {
   .scenes [aria-pressed="true"] {
@@ -1154,5 +1194,52 @@ footer {
   }
   .links a {
     padding-block: 0.8rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  a:hover,
+  header a:hover {
+    color: #ffd28a;
+  }
+  .brand,
+  .languages [aria-current] {
+    color: var(--ink);
+  }
+  .brand img {
+    filter: brightness(1.85);
+  }
+  .panorama {
+    background: #123b45;
+  }
+  /* Tint the horizon, then let a muted sun travel over it without obscuring text. */
+  .sky:after {
+    background-image: linear-gradient(#071c28e0, #07212dc9 65%, #071c2840 90%);
+  }
+  .sun {
+    z-index: 3;
+    background: #ffcc79;
+    opacity: 0.2;
+  }
+  small {
+    color: var(--ink);
+  }
+  .start:hover {
+    background: #a1f4d6;
+    color: var(--on-green);
+  }
+  .example {
+    background: radial-gradient(ellipse at 50% 18%, #264746, transparent 76%), #10282a;
+  }
+}
+@media (forced-colors: active) {
+  summary:after {
+    background: none;
+    content: "+";
+    text-align: center;
+    line-height: 1;
+  }
+  details[open] summary:after {
+    content: "−";
   }
 }
